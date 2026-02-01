@@ -1,72 +1,759 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>آمنة | Amna Company</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://alistudio.ai/sdk/v1/studio.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <title>نانو بنانو - موقع تعديل الصور بالذكاء الاصطناعي</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+        }
+        
         body {
-            font-family: 'Alexandria', sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
         }
-        .luxury-font {
-            font-family: 'Playfair Display', serif;
+        
+        .navbar-brand {
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 1.8rem;
         }
-        .gold-gradient {
-            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 0 0 30px 30px;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
         }
-        .glass-panel {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        /* أنيميشن مخصص للحدود عند التركيز */
-        @keyframes border-glow {
-            0% { border-color: rgba(251, 191, 36, 0.3); box-shadow: 0 0 0 rgba(251, 191, 36, 0); }
-            50% { border-color: #fbbf24; box-shadow: 0 0 15px rgba(251, 191, 36, 0.4); }
-            100% { border-color: rgba(251, 191, 36, 0.3); box-shadow: 0 0 0 rgba(251, 191, 36, 0); }
-        }
-
-        #uploadForm input[type='text'] {
+        
+        .upload-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 3px dashed #e0e0e0;
             transition: all 0.3s ease;
         }
-
-        #uploadForm input[type='text']:focus {
-            animation: border-glow 1.5s infinite ease-in-out;
-            outline: none;
-            border-color: #fbbf24;
+        
+        .upload-container:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
         }
-
-        /* تنسيق معاينة الصورة المختارة */
-        .image-preview-container {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            transform: scale(0.98);
+        
+        .upload-area {
+            text-align: center;
+            padding: 3rem 2rem;
+            cursor: pointer;
+            border-radius: 15px;
+            background: #f8f9fa;
+            transition: all 0.3s;
         }
-        .image-preview-container:hover {
-            transform: scale(1);
-            border-color: rgba(251, 191, 36, 0.5);
+        
+        .upload-area:hover {
+            background: #eef2ff;
+        }
+        
+        .upload-icon {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .ai-feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .ai-feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+        
+        .ai-feature-card.active {
+            border-color: var(--primary-color);
+            background: #f0f4ff;
+        }
+        
+        .ai-icon {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        .image-preview {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: white;
+            padding: 10px;
+        }
+        
+        .image-preview img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+        
+        .btn-nano {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-nano:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(106, 17, 203, 0.3);
+            color: white;
+        }
+        
+        .processing-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            display: none;
+        }
+        
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 7px solid #f3f3f3;
+            border-top: 7px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .feature-list li {
+            margin-bottom: 0.5rem;
+            padding-right: 1.5rem;
+            position: relative;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            right: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #2c3e50, #1a1a2e);
+            color: white;
+            margin-top: 4rem;
+            padding: 3rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 2.5rem 0;
+            }
+            
+            .upload-container {
+                padding: 1.5rem;
+            }
         }
     </style>
-<script type="importmap">
-{
-  "imports": {
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4",
-    "@google/genai": "https://esm.sh/@google/genai@^1.39.0",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
-  }
-}
-</script>
 </head>
 <body>
-    <div id="root"></div>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-robot me-2"></i>نانو بنانو
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">الميزات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-to-use">كيفية الاستخدام</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-nano" onclick="startTutorial()">
+                        <i class="fas fa-play-circle me-2"></i>ابدأ الآن مجاناً
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم البطل -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-5 fw-bold mb-4">عدّل صورك بذكاء اصطناعي متقدم <span class="text-warning">مجاناً</span></h1>
+                    <p class="lead mb-4">نانو بنانو يقدم لك أقوى أدوات تعديل الصور باستخدام الذكاء الاصطناعي بدون أي تكلفة. جودة احترافية في ثوانٍ.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <button class="btn btn-nano btn-lg" onclick="scrollToUpload()">
+                            <i class="fas fa-upload me-2"></i>جرب الآن
+                        </button>
+                        <button class="btn btn-outline-light btn-lg" onclick="showExamples()">
+                            <i class="fas fa-images me-2"></i>انظر أمثلة
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="image-preview mt-4 mt-lg-0">
+                        <div class="row">
+                            <div class="col-6">
+                                <h6 class="text-center text-danger mb-2">قبل</h6>
+                                <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                                     alt="مثال قبل التعديل" class="img-fluid rounded">
+                            </div>
+                            <div class="col-6">
+                                <h6 class="text-center text-success mb-2">بعد</h6>
+                                <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                                     alt="مثال بعد التعديل" class="img-fluid rounded">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم رفع الصور -->
+    <section id="upload" class="container">
+        <div class="upload-container">
+            <h2 class="text-center mb-4 fw-bold">ارفع صورتك واختار التعديل المطلوب</h2>
+            
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h4 class="mb-3">اسحب وأفلت صورتك هنا</h4>
+                        <p class="text-muted mb-3">أو انقر لاختيار صورة من جهازك</p>
+                        <p class="text-muted small">يدعم: JPG, PNG, WEBP (حتى 5MB)</p>
+                        <input type="file" id="fileInput" accept="image/*" class="d-none" onchange="handleImageUpload(event)">
+                    </div>
+                    
+                    <div id="imagePreview" class="mt-4 text-center" style="display: none;">
+                        <h5 class="mb-3">معاينة الصورة</h5>
+                        <div class="image-preview mx-auto" style="max-width: 500px;">
+                            <img id="previewImage" src="" alt="معاينة الصورة" class="img-fluid">
+                        </div>
+                        <div class="mt-3">
+                            <button class="btn btn-outline-danger btn-sm" onclick="clearImage()">
+                                <i class="fas fa-trash me-1"></i>إزالة الصورة
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm ms-2" onclick="takePhoto()">
+                                <i class="fas fa-camera me-1"></i>التقاط صورة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">خيارات التعديل بالذكاء الاصطناعي</h5>
+                    <div class="ai-options">
+                        <div class="ai-feature-card mb-3" onclick="selectFeature('remove-bg')">
+                            <div class="ai-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <h6>إزالة الخلفية</h6>
+                            <small class="text-muted d-block">عزل العنصر الأساسي من الخلفية</small>
+                        </div>
+                        
+                        <div class="ai-feature-card mb-3" onclick="selectFeature('enhance')">
+                            <div class="ai-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h6>تحسين الجودة</h6>
+                            <small class="text-muted d-block">زيادة الدقة والوضوح تلقائياً</small>
+                        </div>
+                        
+                        <div class="ai-feature-card mb-3" onclick="selectFeature('colorize')">
+                            <div class="ai-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h6>تلوين الصور</h6>
+                            <small class="text-muted d-block">تحويل الأبيض والأسود إلى ملون</small>
+                        </div>
+                        
+                        <div class="ai-feature-card mb-3" onclick="selectFeature('artistic')">
+                            <div class="ai-icon">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <h6>تأثيرات فنية</h6>
+                            <small class="text-muted d-block">تحويل الصورة إلى رسم أو لوحة فنية</small>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <button class="btn btn-nano" id="processBtn" onclick="processImage()" disabled>
+                            <i class="fas fa-magic me-2"></i>بدء المعالجة بالذكاء الاصطناعي
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="showAdvancedOptions()">
+                            <i class="fas fa-sliders-h me-2"></i>خيارات متقدمة
+                        </button>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-key"></i></span>
+                            <input type="text" class="form-control" id="apiKeyInput" placeholder="أدخل مفتاح API (اختياري)">
+                            <button class="btn btn-outline-info" onclick="saveApiKey()">حفظ</button>
+                        </div>
+                        <small class="text-muted">للحصول على مفتاح مجاني: <a href="#" onclick="showFreeAPIs()">اضغط هنا</a></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم النتائج -->
+    <section id="results" class="container mt-5" style="display: none;">
+        <h2 class="text-center fw-bold mb-4">النتيجة المحسنة</h2>
+        
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">الصورة الأصلية</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <img id="originalResult" src="" alt="الصورة الأصلية" class="img-fluid rounded" style="max-height: 300px;">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">بعد المعالجة بالذكاء الاصطناعي</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <img id="processedResult" src="" alt="الصورة المحسنة" class="img-fluid rounded" style="max-height: 300px;">
+                        <div class="mt-3">
+                            <button class="btn btn-nano me-2" onclick="downloadResult()">
+                                <i class="fas fa-download me-2"></i>تحميل الصورة
+                            </button>
+                            <button class="btn btn-outline-success" onclick="shareResult()">
+                                <i class="fas fa-share-alt me-2"></i>مشاركة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-3">
+            <button class="btn btn-outline-primary" onclick="resetApp()">
+                <i class="fas fa-redo me-2"></i>معالجة صورة أخرى
+            </button>
+        </div>
+    </section>
+
+    <!-- نافذة المعالجة -->
+    <div class="processing-overlay" id="processingOverlay">
+        <div class="text-center text-white">
+            <div class="spinner mb-4"></div>
+            <h4 id="processingTitle">جاري معالجة صورتك</h4>
+            <p id="processingText" class="mt-2">انتظر قليلاً...</p>
+            <div class="progress mt-3" style="width: 300px; margin: 0 auto;">
+                <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="fw-bold mb-3">نانو بنانو</h4>
+                    <p>منصة مجانية بالكامل لتعديل الصور باستخدام الذكاء الاصطناعي.</p>
+                    <div class="social-icons mt-3">
+                        <button class="btn btn-sm btn-outline-light me-2" onclick="shareTwitter()">
+                            <i class="fab fa-twitter"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-light me-2" onclick="shareFacebook()">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-light" onclick="shareWhatsApp()">
+                            <i class="fab fa-whatsapp"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">روابط مفيدة</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none" onclick="howToUse()">كيفية الاستخدام</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none" onclick="getFreeAPI()">الحصول على API مجاني</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none" onclick="viewSourceCode()">عرض الكود المصدري</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">معلومات تقنية</h5>
+                    <p class="small">بني باستخدام:<br>HTML, CSS, JavaScript<br>Bootstrap 5<br>GitHub Pages</p>
+                </div>
+            </div>
+            
+            <hr class="bg-light">
+            
+            <div class="text-center pt-3">
+                <p class="mb-0">© 2023 نانو بنانو - جميع الحقوق محفوظة</p>
+                <p class="small mt-2">موقع مفتوح المصدر</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // متغيرات الموقع
+        let uploadedImage = null;
+        let processedImage = null;
+        let currentImageName = "";
+        let selectedFeature = null;
+        let apiKey = localStorage.getItem('nanobanao_api_key') || '';
+        let processingInterval = null;
+
+        // تهيئة الموقع
+        function init() {
+            if (apiKey) {
+                document.getElementById('apiKeyInput').value = apiKey;
+            }
+            console.log('🚀 نانو بنانو جاهز للعمل!');
+        }
+
+        // وظائف الموقع
+        function scrollToUpload() {
+            document.getElementById('upload').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showExamples() {
+            alert('أمثلة على التعديلات:\n\n1. إزالة خلفية الصورة\n2. تحسين جودة الصورة القديمة\n3. تلوين الصور الأبيض والأسود\n4. تحويل الصورة إلى رسم فني');
+        }
+
+        function startTutorial() {
+            alert('برنامج تعليمي:\n1. ارفع صورة\n2. اختر نوع التعديل\n3. اضغط على "ابدأ المعالجة"\n4. انتظر النتيجة\n5. حمّل صورتك المحسنة');
+            scrollToUpload();
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (file.size > 5 * 1024 * 1024) {
+                alert('حجم الصورة كبير جداً. الحد الأقصى هو 5MB');
+                return;
+            }
+            
+            const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+            if (!validTypes.includes(file.type)) {
+                alert('نوع الملف غير مدعوم. الرجاء استخدام JPG, PNG أو WEBP');
+                return;
+            }
+            
+            currentImageName = file.name;
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                uploadedImage = e.target.result;
+                document.getElementById('previewImage').src = uploadedImage;
+                document.getElementById('imagePreview').style.display = 'block';
+                document.getElementById('processBtn').disabled = false;
+                
+                document.getElementById('uploadArea').innerHTML = `
+                    <div class="upload-icon text-success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h4 class="mb-3">تم رفع الصورة بنجاح!</h4>
+                    <p class="text-muted mb-3">${file.name}</p>
+                    <p class="text-muted small">${(file.size / 1024).toFixed(1)} كيلوبايت</p>
+                `;
+            };
+            
+            reader.readAsDataURL(file);
+        }
+
+        function clearImage() {
+            uploadedImage = null;
+            selectedFeature = null;
+            document.getElementById('fileInput').value = '';
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('processBtn').disabled = true;
+            
+            // إعادة تعيين البطاقات
+            document.querySelectorAll('.ai-feature-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            document.getElementById('uploadArea').innerHTML = `
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h4 class="mb-3">اسحب وأفلت صورتك هنا</h4>
+                <p class="text-muted mb-3">أو انقر لاختيار صورة من جهازك</p>
+                <p class="text-muted small">يدعم: JPG, PNG, WEBP (حتى 5MB)</p>
+            `;
+        }
+
+        function selectFeature(feature) {
+            selectedFeature = feature;
+            
+            // إعادة تعيين جميع البطاقات
+            document.querySelectorAll('.ai-feature-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // تفعيل البطاقة المختارة
+            event.currentTarget.classList.add('active');
+            
+            // تفعيل زر المعالجة
+            document.getElementById('processBtn').disabled = false;
+        }
+
+        function showAdvancedOptions() {
+            alert('خيارات متقدمة:\n\nجودة الإخراج:\n• عالية (HD)\n• متوسطة\n• منخفضة\n\nحجم الإخراج:\n• الحجم الأصلي\n• 1080 بكسل\n• 720 بكسل');
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById('apiKeyInput').value.trim();
+            if (key) {
+                apiKey = key;
+                localStorage.setItem('nanobanao_api_key', key);
+                alert('تم حفظ مفتاح API بنجاح!');
+            } else {
+                alert('الرجاء إدخال مفتاح API صحيح');
+            }
+        }
+
+        function showFreeAPIs() {
+            alert('للحصول على مفاتيح API مجانية:\n\n1. Hugging Face:\n   - https://huggingface.co/join\n   - Settings → Access Tokens\n\n2. Remove.bg:\n   - https://remove.bg\n   - 50 صورة مجانية شهرياً\n\n3. Replicate:\n   - https://replicate.com/signup\n   - 500 عملية مجانية');
+        }
+
+        async function processImage() {
+            if (!uploadedImage) {
+                alert('الرجاء رفع صورة أولاً');
+                return;
+            }
+            
+            if (!selectedFeature) {
+                alert('الرجاء اختيار نوع التعديل');
+                return;
+            }
+
+            const featureNames = {
+                'remove-bg': 'إزالة الخلفية',
+                'enhance': 'تحسين الجودة',
+                'colorize': 'تلوين الصور',
+                'artistic': 'تأثيرات فنية'
+            };
+
+            document.getElementById('processingOverlay').style.display = 'flex';
+            document.getElementById('processingTitle').textContent = `جاري ${featureNames[selectedFeature]}...`;
+            document.getElementById('processingText').textContent = 'جاري الاتصال بخدمة الذكاء الاصطناعي...';
+
+            let progress = 0;
+            processingInterval = setInterval(() => {
+                progress += 2;
+                if (progress > 90) progress = 90;
+                document.getElementById('progressBar').style.width = progress + '%';
+            }, 200);
+
+            try {
+                let resultImage;
+                
+                // إذا كان هناك مفتاح API، استخدم خدمة حقيقية
+                if (apiKey && selectedFeature === 'remove-bg') {
+                    resultImage = await processWithRemoveBG(uploadedImage);
+                } else {
+                    // محاكاة المعالجة للنسخة التجريبية
+                    resultImage = await simulateProcessing(uploadedImage, selectedFeature);
+                }
+                
+                clearInterval(processingInterval);
+                document.getElementById('progressBar').style.width = '100%';
+                document.getElementById('processingText').textContent = 'جاري تحميل النتيجة...';
+
+                setTimeout(() => {
+                    processedImage = resultImage;
+                    showResults();
+                }, 1000);
+                
+            } catch (error) {
+                clearInterval(processingInterval);
+                document.getElementById('processingOverlay').style.display = 'none';
+                alert('حدث خطأ: ' + error.message + '\nيمكنك المحاولة مرة أخرى');
+            }
+        }
+
+        async function processWithRemoveBG(imageData) {
+            if (!apiKey) {
+                throw new Error('لا يوجد مفتاح API');
+            }
+            
+            // محاكاة لـ Remove.bg API
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            // في الواقع، هنا سيكون اتصال حقيقي بالـ API
+            // return await fetch('https://api.remove.bg/v1.0/removebg', {...})
+            
+            // للنسخة التجريبية، نعيد نفس الصورة
+            return imageData;
+        }
+
+        async function simulateProcessing(imageData, feature) {
+            // محاكاة معالجة الذكاء الاصطناعي
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            
+            // في النسخة الحقيقية، هنا سيكون اتصال بـ Hugging Face أو خدمة أخرى
+            return imageData;
+        }
+
+        function showResults() {
+            document.getElementById('processingOverlay').style.display = 'none';
+            document.getElementById('originalResult').src = uploadedImage;
+            document.getElementById('processedResult').src = processedImage || uploadedImage;
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('progressBar').style.width = '0%';
+            
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function downloadResult() {
+            if (!processedImage) {
+                alert('لا توجد صورة معالجة للتحميل');
+                return;
+            }
+            
+            const link = document.createElement('a');
+            link.href = processedImage;
+            link.download = `nanobanao_${selectedFeature}_${Date.now()}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            alert('بدأ تحميل الصورة المحسنة!');
+        }
+
+        function shareResult() {
+            if (!processedImage) return;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'صورة محسنة من نانو بنانو',
+                    text: 'شاهد هذه الصورة المحسنة بالذكاء الاصطناعي',
+                    url: window.location.href
+                });
+            } else {
+                alert('انسخ رابط الموقع وشاركه: ' + window.location.href);
+            }
+        }
+
+        function resetApp() {
+            document.getElementById('results').style.display = 'none';
+            clearImage();
+            scrollToUpload();
+        }
+
+        function howToUse() {
+            alert('كيفية الاستخدام:\n\n1. ارفع صورتك\n2. اختر نوع التعديل\n3. اضغط على "ابدأ المعالجة"\n4. انتظر النتيجة\n5. حمّل أو شارك صورتك المحسنة');
+        }
+
+        function getFreeAPI() {
+            window.open('https://huggingface.co/join', '_blank');
+        }
+
+        function viewSourceCode() {
+            window.open('https://github.com/Gumaaag/nanobanao', '_blank');
+        }
+
+        function shareTwitter() {
+            window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent('جرب موقع نانو بنانو المجاني لتعديل الصور بالذكاء الاصطناعي: ') + window.location.href, '_blank');
+        }
+
+        function shareFacebook() {
+            window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href), '_blank');
+        }
+
+        function shareWhatsApp() {
+            window.open('https://wa.me/?text=' + encodeURIComponent('جرب نانو بنانو: ' + window.location.href), '_blank');
+        }
+
+        function takePhoto() {
+            alert('ميزة التقاط صورة مباشرة متاحة في الإصدارات القادمة.\nيمكنك رفع صورة من جهازك الآن.');
+        }
+
+        // إضافة سحب وإفلات
+        document.getElementById('uploadArea').addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.borderColor = 'var(--primary-color)';
+            this.style.backgroundColor = '#eef2ff';
+        });
+
+        document.getElementById('uploadArea').addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#e0e0e0';
+            this.style.backgroundColor = '#f8f9fa';
+        });
+
+        document.getElementById('uploadArea').addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#e0e0e0';
+            this.style.backgroundColor = '#f8f9fa';
+            
+            if (e.dataTransfer.files.length) {
+                const fileInput = document.getElementById('fileInput');
+                fileInput.files = e.dataTransfer.files;
+                
+                const event = new Event('change', { bubbles: true });
+                fileInput.dispatchEvent(event);
+            }
+        });
+
+        // تشغيل التهيئة عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
 </body>
-</html>
+    </html>

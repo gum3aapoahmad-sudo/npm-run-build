@@ -1,0 +1,94 @@
+# This workflow uses actions that are not certified by GitHub.
+# They are provided by a third-party and are governed by
+# separate terms of service, privacy policy, and support
+# documentation.
+
+# This workflow lets you generate SLSA provenance file for your project.
+# The generation satisfies level 3 for the provenance requirements - see https://slsa.dev/spec/v0.1/requirements
+# The project is an initiative of the OpenSSF (openssf.org) and is developed at
+# https://github.com/slsa-framework/slsa-github-generator.
+# The provenance file can be verified using https://github.com/slsa-framework/slsa-verifier.
+# For more information about SLSA and how it improves the supply-chain, visit slsa.dev.
+
+name: SLSA generic generator
+on:
+  workflow_dispatch:
+  release:
+    types: [created]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      digests: ${{ steps.hash.outputs.digests }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # ========================================================
+      #
+      # Step 1: Build your artifacts.
+      #
+      # ========================================================
+      - name: Build artifacts
+        run: |
+            # These are some amazing artifacts.
+            echo "artifact1" > artifact1
+            echo "artifact2" > artifact2
+
+      # ========================================================
+      #
+      # Step 2: Add a step to generate the provenance subjects
+      #         as shown below. Update the sha256 sum arguments
+      #         to include all binaries that you generate
+      #         provenance for.
+      #
+      # ========================================================
+      - name: Generate subject for provenance
+        id: hash
+        run: |
+          set -euo pipefail
+
+          # List the artifacts the provenance will refer to.
+          files=$(ls artifact*)
+          # Generate the subjects (base64 encoded).
+          echo "hashes=$(sha256sum $files | base64 -w0)" >> "${GITHUB_OUTPUT}"
+
+  provenance:
+    needs: [build]
+    permissions:
+      actions: read   # To read the workflow path.
+      id-token: write # To sign the provenance.
+      contents: write # To add assets to a release.
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v1.4.0
+    with:
+      base64-subjects: "${{ needs.build.outputs.digests }}"
+      upload-assets: true # Optional: Upload to a new release
+            - الاسم: إعداد بيئة Node.js
+  يستخدم: actions/setup-node@v6.2.0
+  مع:
+    # مواصفات الإصدار المراد استخدامه. أمثلة: 12.x، 10.15.1، >=10.15.0
+    إصدار Node: # اختياري
+    # ملف يحتوي على مواصفات الإصدار المراد استخدامه. أمثلة: package.json، .nvmrc، .node-version، .tool-versions.
+    ملف إصدار العقدة: # اختياري
+    # بنية النظام المستهدفة التي سيستخدمها Node. أمثلة: x86، x64. سيتم استخدام بنية النظام افتراضيًا.
+    الهندسة المعمارية: # اختياري
+    # قم بتعيين هذا الخيار إذا كنت تريد أن يتحقق الإجراء من أحدث إصدار متاح يفي بمواصفات الإصدار.
+    التحقق من آخر التحديثات: # اختياري
+    # سجل اختياري لإعداد المصادقة. سيتم تعيين السجل في ملف .npmrc و .yarnrc على مستوى المشروع، وإعداد المصادقة للقراءة من env.NODE_AUTH_TOKEN.
+    registry-url: اختياري
+    # نطاق اختياري للمصادقة على السجلات ذات النطاق المحدد. سيتم الرجوع إلى مالك المستودع عند استخدام سجل حزم GitHub (https://npm.pkg.github.com/).
+    النطاق: # اختياري
+    # يُستخدم لسحب توزيعات Node من node-versions. نظرًا لوجود قيمة افتراضية، لا يُحدد المستخدم هذه القيمة عادةً. عند تنفيذ هذا الإجراء على github.com، تكون القيمة الافتراضية كافية. عند التنفيذ على GHES، يمكنك تمرير رمز وصول شخصي لـ github.com إذا كنت تواجه قيودًا على معدل الاستخدام.
+    الرمز المميز: # اختياري، القيمة الافتراضية هي ${{ github.server_url == 'https://github.com' && github.token || '' }}
+    # يُستخدم لتحديد مدير الحزم للتخزين المؤقت في الدليل الافتراضي. القيم المدعومة: npm، yarn، pnpm.
+    ذاكرة التخزين المؤقت: # اختياري
+    # اضبط القيمة على false لتعطيل التخزين المؤقت التلقائي. بشكل افتراضي، يتم تمكين التخزين المؤقت عندما يحدد devEngines.packageManager أو حقل packageManager الرئيسي في ملف package.json استخدام npm كمدير للحزم.
+    ذاكرة التخزين المؤقت لمدير الحزم: # اختياري، القيمة الافتراضية هي صحيح
+    # يُستخدم لتحديد مسار ملف التبعية: package-lock.json، yarn.lock، إلخ. يدعم الأحرف البديلة أو قائمة بأسماء الملفات لتخزين تبعيات متعددة مؤقتًا.
+    مسار تبعية التخزين المؤقت: # اختياري
+    # يُستخدم لتحديد مرآة بديلة لتنزيل ملفات Node.js الثنائية منها
+    المرآة: # اختياري
+    # الرمز المميز المستخدم كعنوان Authorization عند جلب البيانات من المرآة
+    رمز المرآة: # اختياري
+          
